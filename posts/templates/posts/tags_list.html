@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tags List</title>
+</head>
+<body>
+    <h1>All Tags</h1>
+    <ul>
+        {% for tag in tags %}
+            <li>{{ tag.name }} (Created at: {{ tag.created_at }})</li>
+        {% empty %}
+            <li>No tags available.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
