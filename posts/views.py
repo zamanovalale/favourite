@@ -1,6 +1,6 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404, redirect
 from django.db.models import Q 
-from .models import Category, Post, Author, Tag
+from .models import Category, Post, Author, Tag, Comment
 
 def get_author(user):
     qs = Author.objects.filter(user=user)
@@ -19,14 +19,33 @@ def homepage (request):
     }
     return render(request, 'homepage.html',context)
 
-def post (request,slug):
-    post = Post.objects.get(slug = slug)
+
+def post(request, slug):
+    post = Post.objects.get(slug=slug)
     latest = Post.objects.order_by('-timestamp')[:3]
+
+    if request.method == 'POST':
+        if request.user.is_authenticated:
+            content = request.POST.get('content')
+            if content:
+                Comment.objects.create(
+                    post=post,
+                    name=request.user.username,  # login olan istifadəçinin adı avtomatik düşür
+                    body=content
+                )
+                return redirect('post', slug=slug)
+        else:
+            return redirect('login')
+
+    comments = Comment.objects.filter(post=post)
     context = {
         'post': post,
         'latest': latest,
+        'comments': comments,
     }
     return render(request, 'post.html', context)
+
+
 
 def about (request):
     return render(request, 'about_page.html')
@@ -66,3 +85,4 @@ def allposts(request):
 def tags_list(request):
     tags = Tag.objects.all() 
     return render(request, 'posts/tags_list.html', {'tags': tags})
+

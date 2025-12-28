@@ -98,6 +98,32 @@
 			
 		</div>
 		<!--/Author-->
+<hr>
+<h4>Şərhlər ({{ comments.count }})</h4>
+
+{% for comment in comments %}
+  <div style="margin-bottom:15px;">
+    <strong>{{ comment.name }}</strong>
+    <span style="color:gray; font-size:12px;">
+      {{ comment.created|date:"d M Y, H:i" }}
+    </span>
+    <p>{{ comment.body }}</p>
+  </div>
+{% empty %}
+  <p>Hələ şərh yoxdur</p>
+{% endfor %}
+
+{% if user.is_authenticated %}
+    <form method="post">
+        {% csrf_token %}
+        <textarea name="content" placeholder="Şərhinizi yazın..." required></textarea><br>
+        <button type="submit">Göndər</button>
+    </form>
+{% else %}
+    <p>Şərh yazmaq üçün <a href="{% url 'login' %}">login olun</a>.</p>
+{% endif %}
+
+
 
 		<!--Divider-->
 		<hr class="border-b-2 border-gray-400 mb-8 mx-4">
