@@ -94,3 +94,13 @@ def like_post(request, pk):
 
     return redirect('post', slug=post.slug)
 
+def favourite_post(request, pk):
+    post = get_object_or_404(Post, pk=pk)
+
+    if request.user in post.favourites.all():
+        post.favourites.remove(request.user)
+    else:
+        post.favourites.add(request.user)
+
+    return redirect('post', slug=post.slug)
+

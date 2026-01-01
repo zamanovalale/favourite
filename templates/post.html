@@ -136,6 +136,24 @@
 {% endif %}
 
 
+{% if user.is_authenticated %}
+<form action="{% url 'favourite_post' post.pk %}" method="POST" style="display:inline;">
+    {% csrf_token %}
+    <button type="submit" class="favourite-btn">
+        {% if user in post.favourites.all %}
+            Remove Favourite
+        {% else %}
+            Add Favourite
+        {% endif %}
+        ({{ post.total_favourites }})
+    </button>
+</form>
+{% else %}
+<p>Favourites: {{ post.total_favourites }}</p>
+{% endif %}
+
+
+
 
 
 
