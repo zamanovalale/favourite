@@ -15,6 +15,7 @@ urlpatterns = [
     path('posts/', allposts, name = 'allposts'),
     path('', include('posts.urls')),
     
+    
 ]
 
 if settings.DEBUG:

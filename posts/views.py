@@ -86,3 +86,11 @@ def tags_list(request):
     tags = Tag.objects.all() 
     return render(request, 'posts/tags_list.html', {'tags': tags})
 
+def like_post(request, pk):
+    post = get_object_or_404(Post, pk=pk)
+
+    if request.user not in post.likes.all():
+        post.likes.add(request.user)
+
+    return redirect('post', slug=post.slug)
+

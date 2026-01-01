@@ -32,6 +32,19 @@ class Post(models.Model):
     categories = models.ManyToManyField(Category)
     featured = models.BooleanField()
 
+    likes = models.ManyToManyField(
+        User,
+        related_name='liked_posts',
+        blank=True
+    )
+
+    def total_likes(self):
+        return self.likes.count()
+
+    def __str__(self):
+        return self.title
+
+
     def __str__(self):
         return self.title
 
@@ -55,4 +68,6 @@ class Comment(models.Model):
     def __str__(self):
         return f"{self.name} - {self.post}"
     
+
+
 
